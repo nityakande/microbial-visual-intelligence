@@ -1,0 +1,49 @@
+# Microbial Visual Intelligence System - Configuration
+
+data:
+  dataset: "DIBaS"  # Digital Image of Bacterial Species (33 species, ~660 images)
+  image_size: 224
+  num_classes: 33
+  train_split: 0.70
+  val_split: 0.15
+  test_split: 0.15
+  augmentation:
+    horizontal_flip: true
+    vertical_flip: true
+    rotation_limit: 45
+    brightness_contrast: true
+    elastic_transform: true
+    grid_distortion: true
+
+model:
+  backbone: "efficientnet_b4"
+  pretrained: true
+  dropout: 0.3
+  segmentation: "mask_rcnn"
+
+training:
+  epochs: 50
+  batch_size: 16
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  scheduler: "cosine_annealing"
+  early_stopping_patience: 10
+  focal_loss_alpha: 0.25
+  focal_loss_gamma: 2.0
+  class_weights: "balanced"
+  mixed_precision: true
+
+evaluation:
+  metrics: ["accuracy", "f1_macro", "precision", "recall", "roc_auc"]
+  iou_threshold: 0.5
+
+interpretability:
+  gradcam_target_layer: "features.8"
+  shap_background_samples: 100
+  shap_test_samples: 50
+
+paths:
+  data_dir: "data/"
+  checkpoint_dir: "results/checkpoints/"
+  figures_dir: "results/figures/"
+  metrics_dir: "results/metrics/"
